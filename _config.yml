@@ -14,7 +14,7 @@ baseurl: ""
 # Of course don't forget to change the username and projectname to YOUR username and project
 
 # Name of website
-title: Junjie Wu
+title: JUNJIE WU
 
 # Short description of your site
 description: Infrastructure resilience, earthquake recovery and computer vision
@@ -76,7 +76,7 @@ code-high-col: "#f1fa8c"
 # Change all these values or delete the ones you don't want.
 # Important: you must keep the "name" parameter, everything else you can remove
 author:
-  name: Junjie Wu
+  name: JUNJIE WU
   email: "chiba1sonny@gmail.com"
   #facebook: yourname  # eg. daattali
   #twitter: yourname   # eg. daattali
