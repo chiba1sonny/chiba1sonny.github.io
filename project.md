@@ -1,15 +1,19 @@
 ---
 layout: page
 title: Projects
-subtitle: Personal Project
-share-title: Udam | Projects
+subtitle: Research and open-source tools
+share-title: Junjie Wu | Projects
 share-description: This is a collection of some personal projects I’ve worked on.
 comments: true
 carbonads: true
 ---
 
 ---
-## Research Project
+## Infrastructure resilience
+
+My current work examines how repair sequences affect water and sewer service and how bridge closures affect access after earthquakes. [Research overview](/#research) · [Publications](/#publications)
+
+## Computer vision and ground motion
 ---
 
 - **Japan Urban Road Marking Segmentation**
@@ -40,9 +44,9 @@ The attenuation relationship of PGV is a method to predict the peak ground veloc
 
 <div style="text-align:left">
 <strong>Quick Links:</strong> &nbsp;&nbsp; 
-<a href="https://arxiv.org/abs/2111.00220" role="button" role="button" class="btn btn-success">paper</a> 
-<a href="https://github.com/chiba1sonny/Pgv-attenuation-" role="button" class="btn btn-success">repo</a>
-<a href="https://github.com/chiba1sonny/PGV-Prediction-Streamlit-demo" role="button" class="btn btn-success">appdemo</a>
+<a href="https://arxiv.org/abs/2111.00220" role="button" class="btn btn-success">paper</a> 
+<a href="https://github.com/chiba1sonny/Pgv-attenuation" role="button" class="btn btn-success">repo</a>
+<a href="https://github.com/chiba1sonny/PGV-Prediction-Streamlit-demo" role="button" class="btn btn-success">Streamlit source</a>
 <a href="https://www.youtube.com/watch?v=s9H_JmGt-DQ" role="button" class="btn btn-success">appvideo</a>
 </div>
 
@@ -56,7 +60,7 @@ The attenuation relationship of PGV is a method to predict the peak ground veloc
 
 <div style="text-align:left">
 <strong>Road Marking Dataset:</strong> &nbsp;&nbsp; 
-<a href="https://github.com/RoadMarkingPJ/RMD" role="button" role="button" class="btn btn-success">RMD</a> 
+<a href="https://github.com/RoadMarkingPJ/RMD" role="button" class="btn btn-success">RMD</a> 
 </div>
 
 ---

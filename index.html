@@ -1,72 +1,49 @@
----
-layout: page
-title: Uudam
-subtitle: Notes & Projects
-use-site-title: true
----
-
-<div class="posts-list">
-  {% for post in paginator.posts %}
-  <article class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-	  <h2 class="post-title">{{ post.title }}</h2>
-
-	  {% if post.subtitle %}
-	  <h3 class="post-subtitle">
-	    {{ post.subtitle }}
-	  </h3>
-	  {% endif %}
-    </a>
-
-    <p class="post-meta">
-      Posted on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-
-    <div class="post-entry-container">
-      {% if post.image %}
-      <div class="post-image">
-        <a href="{{ post.url | prepend: site.baseurl }}">
-          <img src="{{ post.image }}">
-        </a>
-      </div>
-      {% endif %}
-      <div class="post-entry">
-        {{ post.excerpt | strip_html | xml_escape | truncatewords: site.excerpt_length }}
-        {% assign excerpt_word_count = post.excerpt | number_of_words %}
-        {% if post.content != post.excerpt or excerpt_word_count > site.excerpt_length %}
-          <a href="{{ post.url | prepend: site.baseurl }}" class="post-read-more">[Read&nbsp;More]</a>
-        {% endif %}
-      </div>
-    </div>
-
-    {% if post.tags.size > 0 %}
-    <div class="blog-tags">
-      Tags:
-      {% if site.link-tags %}
-      {% for tag in post.tags %}
-      <a href="{{ site.baseurl }}/tag/{{ tag }}">{{ tag }}</a>
-      {% endfor %}
-      {% else %}
-        {{ post.tags | join: ", " }}
-      {% endif %}
-    </div>
-    {% endif %}
-
-   </article>
-  {% endfor %}
-</div>
-
-{% if paginator.total_pages > 1 %}
-<ul class="pager main-pager">
-  {% if paginator.previous_page %}
-  <li class="previous">
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-  </li>
-  {% endif %}
-  {% if paginator.next_page %}
-  <li class="next">
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-  </li>
-  {% endif %}
-</ul>
-{% endif %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junjie Wu | Infrastructure resilience &amp; computer vision</title>
+<meta name="description" content="Junjie Wu, PhD, Nippon Koei. Research on earthquake recovery, water and sewer networks, bridge criticality and road marking inspection.">
+<link rel="canonical" href="https://chiba1sonny.github.io/">
+<link rel="stylesheet" href="/css/academic.css">
+<script src="/js/academic.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 42 40" width="38" height="38" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M5 28L15 7L27 31L37 10M5 28L37 10"/><g fill="currentColor"><circle cx="5" cy="28" r="4"/><circle cx="15" cy="7" r="4"/><circle cx="27" cy="31" r="4"/><circle cx="37" cy="10" r="4"/></g></svg>Junjie Wu</a>
+<nav><a href="#research"><span lang="en">Research</span><span lang="ja">研究</span><span lang="zh-CN">研究</span></a><a href="#publications"><span lang="en">Publications</span><span lang="ja">業績</span><span lang="zh-CN">成果</span></a><a href="#about"><span lang="en">About</span><span lang="ja">略歴</span><span lang="zh-CN">关于</span></a><a href="/blog.html"><span lang="en">Notes</span><span lang="ja">ノート</span><span lang="zh-CN">笔记</span></a></nav>
+<div class="lang" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ja" aria-pressed="false">日本語</button><button data-lang="zh-CN" aria-pressed="false">中文</button></div>
+</div></header>
+<main id="top">
+<div class="wrap intro">
+<div><div class="kicker"><span lang="en">Infrastructure resilience</span><span lang="ja">インフラレジリエンス</span><span lang="zh-CN">基础设施韧性</span></div>
+<h1>Junjie Wu</h1>
+<div class="alias">呉 俊傑 &nbsp; / &nbsp; Uudam &nbsp; / &nbsp; PhD</div>
+<p class="lead"><span lang="en">I study how cities restore essential services after earthquakes. Which repairs bring water, sanitation and access back to the most people, sooner?</span><span lang="ja">地震後の都市機能の回復を研究しています。どこから復旧すれば、より多くの人が一日でも早く水道、下水道、道路を使えるようになるでしょうか。</span><span lang="zh-CN">我研究地震后城市基础设施的功能恢复。先修哪里，才能让更多人早一天恢复用水、排水和出行？</span></p>
+<p class="work"><span lang="en">Researcher · Nippon Koei Co., Ltd. · Tsukuba, Japan</span><span lang="ja">日本工営株式会社 中央研究所 · つくば</span><span lang="zh-CN">日本工营株式会社 中央研究所 · 日本筑波</span></p>
+<div class="links"><a href="https://scholar.google.co.jp/citations?user=1Yc80WkAAAAJ">Google Scholar ↗︎</a><a href="https://orcid.org/0000-0002-3946-940X">ORCID ↗︎</a><a href="https://github.com/chiba1sonny">GitHub ↗︎</a><a href="mailto:chiba1sonny@gmail.com"><span lang="en">Email</span><span lang="ja">メール</span><span lang="zh-CN">邮件</span> ↗︎</a></div></div>
+<figure>
+<div class="fighead"><b><span lang="en">Service recovery</span><span lang="ja">機能回復</span><span lang="zh-CN">功能恢复</span></b><small><span lang="en">Illustrative data</span><span lang="ja">仮想例</span><span lang="zh-CN">示例数据</span></small></div>
+<div class="switch"><button aria-pressed="true" data-curve="0"><span lang="en">Sequence A</span><span lang="ja">復旧順序 A</span><span lang="zh-CN">修复顺序 A</span></button><button aria-pressed="false" data-curve="1"><span lang="en">Sequence B</span><span lang="ja">復旧順序 B</span><span lang="zh-CN">修复顺序 B</span></button></div>
+<svg class="plot" viewBox="0 0 420 209" role="img" aria-label="Service level over 30 days">
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#91c8bc" stroke-width="1.8"/></pattern></defs>
+<g stroke="#bfcec9" stroke-dasharray="4 5"><path d="M49 20H397M49 98H397M49 176H397"/></g>
+<g fill="#455f5d" font-size="13" text-anchor="end"><text x="41" y="25">100%</text><text x="41" y="103">50%</text><text x="41" y="180">0%</text></g>
+<g fill="#455f5d" font-size="13" text-anchor="middle"><text x="49" y="199">0</text><text x="165" y="199">10</text><text x="281" y="199">20</text><text x="397" y="199">30</text></g>
+<path id="loss" fill="url(#hatch)" d="M49 20L49 144.8L165 113.6L281 59L397 20Z"/>
+<path id="curve" d="M49 144.8L165 113.6L281 59L397 20" stroke="#006b60" stroke-width="3.6" fill="none"/>
+<g id="points" fill="#006b60"></g></svg>
+<div class="axis"><span lang="en">Days after the earthquake</span><span lang="ja">発災後の日数</span><span lang="zh-CN">震后天数</span></div>
+<figcaption aria-live="polite"><b><span lang="en">Cumulative service loss</span><span lang="ja">累積機能損失</span><span lang="zh-CN">累积功能损失</span> · <output id="total">12.5</output> <span lang="en">days</span><span lang="ja">日</span><span lang="zh-CN">天</span></b><br><span lang="en">Both sequences finish on day 30. Switch between them to compare the shaded area, measured in equivalent days of full outage.</span><span lang="ja">どちらも30日目に復旧します。順序を切り替えると、斜線部分の面積が変わります。これは機能停止に換算した日数です。</span><span lang="zh-CN">两种方案都在第 30 天完成。切换顺序，比较阴影面积，它表示损失的服务量折合成完全中断的天数。</span></figcaption>
+</figure></div>
+<section id="research" class="wrap"><h2><span lang="en">Research</span><span lang="ja">研究テーマ</span><span lang="zh-CN">研究方向</span></h2><div class="topics">
+<article><small>01</small><h3><span lang="en">Water & sewer recovery</span><span lang="ja">上下水道の一体復旧</span><span lang="zh-CN">供排水协同恢复</span></h3><p><span lang="en">A household needs both running water and a working sewer. I combine hydraulic simulation with repair scheduling to study how the order of repairs affects how long residents wait for both services to return. Wajima is one of my case studies.</span><span lang="ja">水が届いても、下水を流せなければ生活には支障が残ります。輪島市を事例に、水理解析と復旧順序の最適化を組み合わせ、上下水道の両方を使えるようになるまでの時間を評価しています。</span><span lang="zh-CN">自来水恢复了，下水道还不能用，居民的日常生活仍会受到影响。我以轮岛市为案例，结合水力模拟和修复顺序优化，研究怎样缩短居民等待供排水同时恢复的时间。</span></p><a href="https://www.jaee.gr.jp/jp/wp-content/uploads/2025/12/Program_1201.pdf#page=9">Wajima · JAEE 2025 ↗︎</a></article><article><small>02</small><h3><span lang="en">Roads & bridges</span><span lang="ja">道路網と橋梁の重要度</span><span lang="zh-CN">道路网络与桥梁重要度</span></h3><p><span lang="en">A busy bridge and a bridge that provides the only practical route to a shelter serve different needs. I compare everyday travel delays with the loss of access after earthquakes using traffic assignment and Monte Carlo simulation.</span><span lang="ja">平常時に交通量が多い橋と、災害時に避難所への経路を支える橋は、必ずしも一致しません。交通量配分とモンテカルロ法を用いて、平常時の迂回負担と地震後のアクセス低下を比較しています。</span><span lang="zh-CN">日常车流量最大的桥，和震后维持避难所通达性最关键的桥，可能是两座不同的桥。我用交通分配和蒙特卡洛模拟，比较日常绕行负担与震后通达性的损失。</span></p><em><span lang="en">Ongoing research</span><span lang="ja">研究中</span><span lang="zh-CN">研究进行中</span></em></article><article><small>03</small><h3><span lang="en">Road marking inspection</span><span lang="ja">路面標示の点検</span><span lang="zh-CN">道路标线检测</span></h3><p><span lang="en">I developed methods to segment road markings in street-view images and assess wear. This work connects pixel-level recognition with decisions about which stretches of road need inspection.</span><span lang="ja">街路画像から路面標示を抽出し、摩耗を評価する手法を開発しました。画素単位の認識結果を使い、点検が必要な道路区間を把握します。</span><span lang="zh-CN">我在博士阶段研究了如何从街景图像中分割道路标线、识别磨损，并将像素级识别结果转化为需要优先检查的路段。</span></p><a href="https://doi.org/10.3390/s24237724">Sensors · 2024 ↗︎</a></article><article><small>04</small><h3><span lang="en">Earthquake ground motion</span><span lang="ja">地震動の距離減衰</span><span lang="zh-CN">地震动衰减</span></h3><p><span lang="en">I compare empirical equations and machine learning models for peak ground velocity. The PGV Explorer lets readers change magnitude, depth and distance to see where two models disagree.</span><span lang="ja">地表最大速度の予測について、経験式と機械学習モデルを比較しています。PGV Explorer では、マグニチュード、深さ、距離を変えて予測の違いを確認できます。</span><span lang="zh-CN">我比较经验公式与机器学习模型对峰值地面速度的预测。在 PGV Explorer 中可以改变震级、深度和距离，观察两种模型的预测差异。</span></p><a href="https://github.com/chiba1sonny/Pgv-attenuation">PGV Explorer ↗︎</a></article></div></section>
+<section id="publications" class="wrap"><div class="row"><h2><span lang="en">Selected work</span><span lang="ja">主な研究業績</span><span lang="zh-CN">代表成果</span></h2><a href="https://scholar.google.co.jp/citations?user=1Yc80WkAAAAJ">Google Scholar ↗︎</a></div>
+<article class="paper"><div><strong>2026</strong><small><span lang="en">Technical article</span><span lang="ja">解説記事</span><span lang="zh-CN">技术文章</span></small></div><div><h3><a href="https://www.e-jemai.jp/purchase/back_number/2026/02/">藻場創成活動を科学的かつ効率的に支援するシステムMobaDASについて</a></h3><p>堀江 陽介 ほか（共著・呉 俊傑）</p><p>環境管理 62 (2), 14–17</p></div><a href="https://www.e-jemai.jp/purchase/back_number/2026/02/">JEMAI ↗︎</a></article><article class="paper"><div><strong>2025</strong><small><span lang="en">Conference talk</span><span lang="ja">学会発表</span><span lang="zh-CN">学术报告</span></small></div><div><h3><a href="https://www.jaee.gr.jp/jp/wp-content/uploads/2025/12/Program_1201.pdf#page=9">輪島市を事例とした上下水道ネットワークのレジリエンス評価に向けた 3D 可視化フレームワーク</a></h3><p>呉 俊傑</p><p>日本地震工学会・B-3-7</p></div><a href="https://www.jaee.gr.jp/jp/wp-content/uploads/2025/12/Program_1201.pdf#page=9">JAEE ↗︎</a></article><article class="paper"><div><strong>2025</strong><small><span lang="en">Conference paper</span><span lang="ja">会議論文</span><span lang="zh-CN">会议论文</span></small></div><div><h3><a href="https://ofiles.jcca.or.jp/files/achievement/hokoku_etc/r07gyomukenkyu/2-3.pdf">レジリエンス評価を活用した下水道システムの機能回復と強化に向けた提案</a></h3><p>中村 ゆかり・合田 哲朗・呉 俊傑・中野 雅章</p><p>建設コンサルタント業務研究発表会</p></div><a href="https://ofiles.jcca.or.jp/files/achievement/hokoku_etc/r07gyomukenkyu/2-3.pdf">PDF ↗︎</a></article><article class="paper"><div><strong>2024</strong><small><span lang="en">Journal article</span><span lang="ja">学術論文</span><span lang="zh-CN">期刊论文</span></small></div><div><h3><a href="https://doi.org/10.3390/s24237724">Street View Image-Based Road Marking Inspection System Using Computer Vision and Deep Learning Techniques</a></h3><p>Junjie Wu, Wen Liu & Yoshihisa Maruyama</p><p>Sensors 24 (23), 7724</p></div><a href="https://doi.org/10.3390/s24237724">DOI ↗︎</a></article><article class="paper"><div><strong>2024</strong><small><span lang="en">Doctoral thesis</span><span lang="ja">博士論文</span><span lang="zh-CN">博士论文</span></small></div><div><h3><a href="https://opac.ll.chiba-u.jp/da/sadoku/900122610/dissertation_gist_202403.pdf#page=73">Development of Deep Learning-based Road Marking Segmentation Algorithm and Damage Detection System using Street View Images</a></h3><p>Junjie Wu</p><p>Chiba University · 博士（工学）</p></div><a href="https://opac.ll.chiba-u.jp/da/sadoku/900122610/dissertation_gist_202403.pdf#page=73">Abstract ↗︎</a></article><article class="paper"><div><strong>2022</strong><small><span lang="en">Journal article</span><span lang="ja">学術論文</span><span lang="zh-CN">期刊论文</span></small></div><div><h3><a href="https://doi.org/10.3390/rs14184508">Automated Road-Marking Segmentation via a Multiscale Attention-Based Dilated Convolutional Neural Network Using the Road Marking Dataset</a></h3><p>Junjie Wu, Wen Liu & Yoshihisa Maruyama</p><p>Remote Sensing 14 (18), 4508</p></div><a href="https://doi.org/10.3390/rs14184508">DOI ↗︎</a></article><article class="paper"><div><strong>2021</strong><small><span lang="en">Preprint</span><span lang="ja">プレプリント</span><span lang="zh-CN">预印本</span></small></div><div><h3><a href="https://arxiv.org/abs/2111.00220">Construction of Attenuation Relationship of Peak Ground Velocity Using Machine Learning and Examination of Station Correction Factor</a></h3><p>Junjie Wu, Yoshihisa Maruyama & Wen Liu</p><p>arXiv · 2111.00220</p></div><a href="https://arxiv.org/abs/2111.00220">arXiv ↗︎</a></article></section>
+<section id="about" class="wrap about"><div><h2><span lang="en">Background</span><span lang="ja">略歴</span><span lang="zh-CN">个人经历</span></h2><p><span lang="en">I grew up in Inner Mongolia and studied in Beijing and Chiba. My doctoral work focused on detecting worn road markings from street imagery. I now study how damage to individual assets affects whole infrastructure networks.</span><span lang="ja">内モンゴル出身で、北京と千葉で学びました。博士課程では街路画像から路面標示の損傷を検出する研究に取り組みました。現在は個々の施設の被害がネットワーク全体の機能に与える影響を研究しています。</span><span lang="zh-CN">我来自内蒙古，曾在北京和千叶求学。博士期间，我研究如何从街景图像中识别道路标线损伤。现在，我更关注单个设施的损伤如何影响整座城市的基础设施网络。</span></p>
+<a href="https://github.com/chiba1sonny/Traditional-mongolian-introduction-to-DL-and-semantic-segmentation"><span lang="en">Deep learning in traditional Mongolian script</span><span lang="ja">モンゴル文字で学ぶ深層学習</span><span lang="zh-CN">传统蒙古文深度学习入门</span> ↗︎</a></div>
+<div class="timeline"><p><b>2024 –</b><span><span lang="en">Nippon Koei Co., Ltd.</span><span lang="ja">日本工営株式会社</span><span lang="zh-CN">日本工营株式会社</span></span></p><p><b>2024</b><span><span lang="en">PhD in Engineering · Chiba University</span><span lang="ja">千葉大学 博士（工学）</span><span lang="zh-CN">千叶大学 工学博士</span></span></p><p><b>2021</b><span><span lang="en">MSc · Chiba University</span><span lang="ja">千葉大学 修士</span><span lang="zh-CN">千叶大学 硕士</span></span></p><p><b>2017</b><span><span lang="en">BSc · University of Science and Technology Beijing</span><span lang="ja">北京科技大学 学士</span><span lang="zh-CN">北京科技大学 学士</span></span></p></div></section>
+</main>
+<footer class="wrap row"><span>Junjie Wu · Tsukuba, Japan</span><a href="#top"><span lang="en">Back to top</span><span lang="ja">ページ上部へ</span><span lang="zh-CN">返回顶部</span> ↑</a></footer>
+</body></html>
